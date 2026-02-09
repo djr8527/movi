@@ -1,0 +1,85 @@
+server:
+  port: 10202
+spring:
+  redis:
+    host: localhost
+    jedis:
+      pool:
+        max-active: 60
+        # 最大空闲连接：压测时希望连接一直保持，设大一点
+        max-idle: 20
+        # 最小空闲连接
+        min-idle: 5
+        # 从池中获取连接的最大等待时间：3秒
+        max-wait: 3000ms
+  application:
+    name: video
+  zipkin:
+    base-url: http://localhost:9411 # zipkin服务地址
+    sender:
+      type: web
+    sleuth:
+      sampler:
+        probability: 1 # sleuth 日志记录采样率，1为100%，默认为0.1即10%
+  cloud:
+  #    nacos:
+  #      discovery:
+  #        server-addr: 116.62.71.84:8848
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 150MB
+      max-request-size: 350MB
+      location: var/temp
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    #    hikari:
+    #      max-lifetime: 2520000  7 小时
+    #      idle-timeout: 21600000   6 小时
+    #      validation-timeout: 5000  5 秒
+    name: datasource
+    url: jdbc:mysql://localhost:3308/bilibili?useUnicode=true&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=GMT%2B8
+    username: root
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 60
+      # 最小空闲连接：设大一点，防止连接频繁创建销毁
+      minimum-idle: 10
+      # 连接超时时间：3秒。如果3秒拿不到连接直接报错，方便排查
+      connection-timeout: 3000
+      # 连接最大存活时间：默认30分钟即可
+      max-lifetime: 1800000
+
+my-config:
+  id-salt:
+    secret: ${ID_SALT_SECRET:}
+    min-length: 6
+minio:
+  endpoint: http://localhost:9000
+  access-key: ${MINIO_ACCESS_KEY:}
+  secret-key: ${MINIO_SECRET_KEY:}
+  bucket:
+    cover: test-cover
+    avatar: test-avatar
+    video-hls: test-video-hls
+    video-src: test-video-src
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: producer
+module-name: video-interact
+global-exception-handler:
+  enabled: true
+xxl:
+  job:
+    admin:
+      addresses: http://localhost:8081/xxl-job-admin
+    accessToken: ${XXL_JOB_ACCESS_TOKEN:}
+    executor:
+      port: 9916
+      appname: interact-service-impl
+      logpath: /data/applogs/xxl-job/jobhandler
+
+#logging:
+#  level:
+#    root: debug

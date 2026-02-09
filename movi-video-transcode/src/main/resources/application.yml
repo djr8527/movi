@@ -1,0 +1,49 @@
+server:
+  port: 10201
+spring:
+  profiles:
+    include: local
+  application:
+    name: video
+  zipkin:
+    base-url: http://localhost:9411 # zipkin服务地址
+    sender:
+      type: web
+    sleuth:
+      sampler:
+        probability: 1 # sleuth 日志记录采样率，1为100%，默认为0.1即10%
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    #    hikari:
+    #      max-lifetime: 2520000  7 小时
+    #      idle-timeout: 21600000   6 小时
+    #      validation-timeout: 5000  5 秒
+    name: datasource
+    url: jdbc:mysql://localhost:3308/bilibili?useUnicode=true&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=GMT%2B8
+    username: root
+    password: ${DB_PASSWORD:}
+#    nacos:
+#      discovery:
+#        server-addr: 116.62.71.84:8848
+minio:
+  endpoint: http://localhost:9000
+  access-key: ${MINIO_ACCESS_KEY:}
+  secret-key: ${MINIO_SECRET_KEY:}
+  bucket:
+    avatar: test-avatar
+    video-hls: test-video-hls
+    video-src: test-video-src
+    cover: test-cover
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: producer
+  topic:
+    transcode: topic-transcode
+  consumer-group:
+    transcode: group-transcode
+
+
+module-name: video
+ffmpeg-path: D:\\Program Files (x86)\\ffmpeg\\ffmpeg-8.0.1-full_build\\bin\\ffmpeg.exe
+tmp-path: G:\\tmp\\transcode\\
