@@ -1,0 +1,33 @@
+{
+  "mappings": {
+    "properties": {
+      "videoId": { "type": "long" },
+      "title": {
+        "type": "text",
+        "analyzer": "ik_max_word",
+        "search_analyzer": "ik_smart"
+      },
+      "description": {
+        "type": "text",
+        "analyzer": "ik_max_word",
+        "search_analyzer": "ik_smart"
+      },
+      "category": { "type": "keyword" },
+      "authorId": { "type": "long" },
+      "authorName": {
+        "type": "text",
+        "analyzer": "ik_max_word",
+        "search_analyzer": "ik_smart",
+        "fields": {
+          "keyword": { "type": "keyword" }
+        }
+      },
+      "coverUrl": { "type": "keyword", "index": false },
+      "videoUrl": { "type": "keyword", "index": false },
+      "duration": { "type": "integer" },
+      "publishTime": { "type": "date" },
+      "status": { "type": "keyword" },
+      "hotScore": { "type": "float" }
+    }
+  }
+}

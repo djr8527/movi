@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "properties": {
+      "keyword": {
+        "type": "text",
+        "analyzer": "ik_max_word",
+        "search_analyzer": "ik_smart"
+      },
+      "suggest": {
+        "type": "completion",
+        "analyzer": "ik_max_word",
+        "search_analyzer": "ik_smart"
+      }
+    }
+  }
+}

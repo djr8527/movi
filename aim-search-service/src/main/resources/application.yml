@@ -1,0 +1,74 @@
+server:
+  tomcat:
+    connection-timeout: 300000
+  port: 8201
+elasticsearch-client:
+    hosts: http://192.168.1.181:9200
+module-name: search
+spring:
+  profiles:
+    include: local
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  redis:
+    host: 192.168.1.181
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    #    hikari:
+    #      max-lifetime: 2520000  7 小时
+    #      idle-timeout: 21600000   6 小时
+    #      validation-timeout: 5000  5 秒
+    name: datasource
+    url: jdbc:mysql://192.168.1.181:3306/bilibili?useUnicode=true&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=GMT%2B8
+    username: zxa-pc
+    password: ${DB_PASSWORD:}
+  zipkin:
+    base-url: http://192.168.1.181:9411
+    sender:
+      type: web
+    sleuth:
+      sampler:
+        probability: 1
+  application:
+    name: search-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.1.181:8848
+        heart-beat-timeout: 30000
+        ip-delete-timeout: 30000
+      config:
+        server-addr: 192.168.1.181:8848
+        timeout: 10000
+        connection-timeout: 10000
+#logging:
+#  level:
+#    springfox.documentation.spring.web: DEBUG
+my-config:
+  id-salt:
+    min-length: 6
+minio:
+  endpoint: http://192.168.1.181:9000
+  bucket:
+    cover: test-cover
+    avatar: test-avatar
+    video-hls: test-video-hls
+    video-src: test-video-src
+rocketmq:
+  name-server: 192.168.1.181:9876
+  producer:
+    group: search-producer
+  consumer:
+    group: consumer:consumer-group-canal-search
+xxl:
+  job:
+    admin:
+      addresses: http://192.168.1.181:8081/xxl-job-admin
+    accessToken: ${XXL_JOB_ACCESS_TOKEN:}
+    executor:
+      port: 9921
+      appname: search-service
+      logpath: /data/applogs/xxl-job/jobhandler
+global-exception-handler:
+  enabled: true

@@ -1,0 +1,80 @@
+server:
+  port: 10201
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  redis:
+    host: 192.168.1.181
+  application:
+    name: video-base
+  zipkin:
+    base-url: http://192.168.1.181:9411 # zipkin服务地址
+    sender:
+      type: web
+    sleuth:
+      sampler:
+        probability: 1 # sleuth 日志记录采样率，1为100%，默认为0.1即10%
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.1.181:8848
+        register-enabled: true
+        heart-beat-timeout: 30000
+        ip-delete-timeout: 30000
+      config:
+        server-addr: 192.168.1.181:8848
+        timeout: 10000
+        connection-timeout: 10000
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 150MB
+      max-request-size: 350MB
+      location: var/temp
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    #    hikari:
+    #      max-lifetime: 2520000  7 小时
+    #      idle-timeout: 21600000   6 小时
+    #      validation-timeout: 5000  5 秒
+    name: datasource
+    url: jdbc:mysql://192.168.1.181:3306/bilibili?useUnicode=true&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=GMT%2B8
+    username: zxa-pc
+minio:
+  endpoint: http://192.168.1.181:9000
+  bucket:
+    cover: test-cover
+    avatar: test-avatar
+    video-hls: test-video-hls
+    video-src: test-video-src
+my-config:
+  id-salt:
+    min-length: 6
+rocketmq:
+  name-server: 192.168.1.181:9876
+  producer:
+    group: producer
+module-name: video
+global-exception-handler:
+  enabled: true
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+xxl:
+  job:
+    admin:
+      addresses: http://192.168.1.181:8081/xxl-job-admin
+    executor:
+      port: 9916
+      appname: video-base-service
+      logpath: /data/applogs/xxl-job/jobhandler
+
+#logging:
+#  level:
+#    root: debug
+
+
+
+
+
